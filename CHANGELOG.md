@@ -13,6 +13,7 @@
 
 ### 变更
 
+- 成对固定已发布并校验的 `fork-v2.0.2-fengwk.7`（CLI `2.0.2-fengwk.7` / 内容不变的 Bridge `1.0.39`），更新同一 Release 的两个资产 URL、SHA256 与来源提交。CLI 新增按次动态插件加载（`--plugin` / `OPENCLI_PLUGINS`，进程内解析 `@jackwener/opencli/*`、零写入插件目录），并保留 `.6` 的祖先遮挡层点击修复与既往能力。Hub 业务逻辑、数据库、签名身份与 daemon 大小上限不变。
 - 成对固定已发布并校验的 `fork-v2.0.2-fengwk.6`（CLI `2.0.2-fengwk.6` / Bridge `1.0.39`），更新同一 Release 的两个资产 URL、SHA256 与来源提交。CLI 修复普通祖先遮挡层被误判为有效点击的问题；插件维护基线更新为 `my-opencli v0.1.72`，其原生多图下载仍须在镜像升级后显式更新已安装插件。Hub 业务逻辑、数据库、签名身份与 daemon 大小上限不变。
 - 成对固定已发布并校验的 `fork-v2.0.2-fengwk.5`（CLI `2.0.2-fengwk.5` / 内容不变的 Bridge `1.0.39`）。内置 `douyin search` 删除独立 15 秒截止，导航与结果轮询共用 `--timeout`（默认 120 秒），到期停止轮询并保留登录/安全校验/明确无结果诊断；Hub 业务逻辑、独立插件与数据库版本不变。
 - 成对固定已发布并校验的 `fork-v2.0.2-fengwk.4`（CLI `2.0.2-fengwk.4` / Bridge `1.0.39`），在同一 owned 窗口/组中用新空白标签接替 idle 扩展目标，再执行 CDP 操作；保留首次导航抓包并写回租约。此前原地重置版本已由 Chrome 150 容器验收发现仍不可 attach，最终不再采用。内置 Douyin 详情缺失统计返回 `null`。

@@ -69,7 +69,7 @@ VNC TCP 只监听容器 loopback；客户端只通过同源 WebSocket `/api/inst
 | Java | 17 |
 | 前端构建 | Node.js 20 + npm lockfile |
 | Google Chrome | `150.0.7871.114-1`，仅 `linux/amd64` |
-| OpenCLI | 见 `scripts/docker/opencli-artifact.lock.env`（当前已发布 pin `2.0.2-fengwk.6`） |
+| OpenCLI | 见 `scripts/docker/opencli-artifact.lock.env`（当前已发布 pin `2.0.2-fengwk.7`） |
 | Browser Bridge extension | 见同一 lock（当前已发布 fork `1.0.39`） |
 | PostgreSQL（默认） | `16`，`compose.yml` |
 | MySQL | `8.4` LTS，`compose.mysql.yml`；迁移脚本兼容 5.7/8.4 |
@@ -77,7 +77,7 @@ VNC TCP 只监听容器 loopback；客户端只通过同源 WebSocket `/api/inst
 
 Docker 部署要求 Docker Engine 支持 BuildKit 和 Compose `build.secrets`。Compose 固定 `shm_size: 2gb` 与 `seccomp=unconfined`；上线前必须验证宿主 Docker/seccomp 策略允许 Chrome sandbox 正常运行。
 
-**空闲回收的部署前置条件**：daemon 与目标 profile 都须支持 `adapter-tab-reclaim-v1`。默认 lock 成对钉住正式发布并核验的 CLI `2.0.2-fengwk.6` / extension `1.0.39`，保留新空白标签接替 idle 扩展目标及租约写回能力，并修复祖先遮挡层导致的无效点击。升级镜像时必须保留原 CRX signing key；旧依赖会明确拒绝实例启动，不回退旧逐 tab 策略。
+**空闲回收的部署前置条件**：daemon 与目标 profile 都须支持 `adapter-tab-reclaim-v1`。默认 lock 成对钉住正式发布并核验的 CLI `2.0.2-fengwk.7` / extension `1.0.39`，保留新空白标签接替 idle 扩展目标、租约写回、祖先遮挡层点击修复，并新增按次动态插件加载（`--plugin` / `OPENCLI_PLUGINS`）。升级镜像时必须保留原 CRX signing key；旧依赖会明确拒绝实例启动，不回退旧逐 tab 策略。
 
 ### OpenCLI artifact lock
 
@@ -97,19 +97,19 @@ scripts/docker/opencli-artifact.lock.env
 
 1. **成对升级**：CLI 与 extension 必须来自同一 OpenCLI Release，不要只改一侧。
 2. **校验和必填**：任何远程 CLI tarball / extension zip 都必须写入对应 SHA256；构建会先校验再安装。
-3. **默认 lock 只指向已发布资产**：当前钉住已验证的正式发布 `fork-v2.0.2-fengwk.6`；不要提交未发布的本地产物 URL。
+3. **默认 lock 只指向已发布资产**：当前钉住已验证的正式发布 `fork-v2.0.2-fengwk.7`；不要提交未发布的本地产物 URL。
 4. **后续升级 fork Release 时只改 lock**，当前值为：
 
 ```bash
 # scripts/docker/opencli-artifact.lock.env
 OPENCLI_PACKAGE=@jackwener/opencli
-OPENCLI_VERSION=2.0.2-fengwk.6
-OPENCLI_CLI_URL=https://github.com/fengwk/OpenCLI/releases/download/fork-v2.0.2-fengwk.6/jackwener-opencli-2.0.2-fengwk.6.tgz
-OPENCLI_CLI_SHA256=b4631093359aeda5c877e538c5481cc19a981003bcc414ca5308a573ec283f3b
-OPENCLI_SOURCE_REVISION=fengwk/OpenCLI@8f82470eed6cea6a6c54e5cdc4aacc40489943d2
+OPENCLI_VERSION=2.0.2-fengwk.7
+OPENCLI_CLI_URL=https://github.com/fengwk/OpenCLI/releases/download/fork-v2.0.2-fengwk.7/jackwener-opencli-2.0.2-fengwk.7.tgz
+OPENCLI_CLI_SHA256=f414d143993852c16d8c4be18f8cfa684b24897781e76a5b894d94890d460cec
+OPENCLI_SOURCE_REVISION=fengwk/OpenCLI@ea5796d6981310fd4df7efefbeeb3b50826dc0f2
 EXTENSION_VERSION=1.0.39
-OPENCLI_EXTENSION_URL=https://github.com/fengwk/OpenCLI/releases/download/fork-v2.0.2-fengwk.6/opencli-extension-v1.0.39.zip
-OPENCLI_EXTENSION_SHA256=62fdadaa8a64d4759b9d2cac55c2c554d5a37322c7b2d00e2562d59c148c2a4d
+OPENCLI_EXTENSION_URL=https://github.com/fengwk/OpenCLI/releases/download/fork-v2.0.2-fengwk.7/opencli-extension-v1.0.39.zip
+OPENCLI_EXTENSION_SHA256=f9d4330885818539177df946044d09fa8dbb38d9f41383ac7733eaa865bff8c0
 ```
 
 可选 build-arg 覆盖范围（仅当前构建生效，不改仓库默认 pin）：
